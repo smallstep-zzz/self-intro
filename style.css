@@ -1,20 +1,22 @@
-@font-face{font-family:"Gowun Batang";src:url(fonts/gowun-batang.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Noto Serif KR";src:url(fonts/noto-serif-kr.woff2) format("woff2");font-display:swap}
 *{margin:0;box-sizing:border-box}
 html{background:#000;color:#f3efe8;scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
-body{font:400 clamp(1.18rem,.85rem + 1.25vw,2.05rem)/1.75 "Gowun Batang",AppleMyungjo,Batang,serif;word-break:keep-all}
+body{font:400 clamp(1.18rem,.85rem + 1.25vw,2.05rem)/1.75 "Noto Serif KR",AppleMyungjo,Batang,serif;word-break:keep-all}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 /* 그림이 안 될 때는 글만 차례로 읽힌다 */
 #lines{padding:20vh 8vw;display:grid;gap:12vh;text-align:center}
 .film #lines{padding:0;display:block}
-.film #lines p{position:fixed;left:6vw;right:6vw;bottom:13vh;text-align:center;letter-spacing:.045em;opacity:0;pointer-events:none;text-shadow:0 0 .35em rgb(0 0 0/.75),0 0 1.4em rgb(0 0 0/.6)}
+.film #lines p{position:fixed;left:6vw;right:6vw;bottom:13vh;text-align:center;letter-spacing:.03em;opacity:0;pointer-events:none;text-shadow:0 0 .35em rgb(0 0 0/.75),0 0 1.4em rgb(0 0 0/.6)}
 .film #lines p.sky{bottom:auto;top:26vh;text-shadow:0 0 .12em rgb(10 34 80/.55),0 0 .5em rgb(10 34 80/.8),0 0 1.6em rgb(10 34 80/.75)}
 #lines .w{display:inline-block}
 #lines .c{display:inline-block;--k:clamp(0,var(--t)*(var(--n) + 7) - var(--i),7);opacity:calc(var(--k)/7);filter:blur(calc((7 - var(--k))*1.1px));transform:translateY(calc((7 - var(--k))*.045em))}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#cue{position:fixed;left:50%;bottom:5vh;width:1px;height:5vh;overflow:hidden;opacity:0;transition:opacity .8s;display:none}
-.film #cue{display:block}
-#cue.on{opacity:.8}
-#cue::after{content:"";position:absolute;inset:0;background:#fff;animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
+#cue{position:fixed;right:max(4vw,env(safe-area-inset-right));bottom:max(8.5vh,env(safe-area-inset-bottom));flex-direction:column;align-items:center;gap:.7em;font-size:.95rem;line-height:1;letter-spacing:.12em;text-indent:.12em;text-shadow:0 0 .5em #000;pointer-events:none;opacity:0;transition:opacity .8s;display:none}
+#cue i{position:relative;width:1px;height:7vh;overflow:hidden;background:rgb(255 255 255/.25)}
+.film #cue{display:flex}
+#cue.on{opacity:.9}
+#cue i::after{content:"";position:absolute;inset:0;background:#fff;animation:cue 2.2s cubic-bezier(.6,0,.3,1) infinite}
+@media (max-width:700px){#cue{bottom:max(2.5vh,env(safe-area-inset-bottom));font-size:.8rem;gap:.5em}#cue i{height:4.5vh}}   /* 좁은 화면에서는 문장 아래로 */
 @keyframes cue{0%{transform:translateY(-100%)}55%,100%{transform:translateY(100%)}}
-@media (prefers-reduced-motion:reduce){#lines .c{opacity:1;filter:none;transform:none}#cue::after{animation:none}}
+@media (prefers-reduced-motion:reduce){#lines .c{opacity:1;filter:none;transform:none}#cue i::after{animation:none}}

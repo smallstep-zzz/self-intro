@@ -4,4 +4,4 @@
 
 https://smallstep-zzz.github.io/self-intro/
 
-three.js (MIT), 고운바탕 (SIL OFL)
+three.js (MIT), 본명조 Noto Serif KR (SIL OFL)

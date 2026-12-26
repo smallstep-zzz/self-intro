@@ -4,8 +4,8 @@ import space,{GLOBE_R} from './space.js';
 import ship from './ship.js';
 import glass from './glass.js';
 import field from './field.js';
-// 한 단위 = 화면 한 장만큼의 스크롤. [문장이 뜨는 때, 사라지는 때]
-const END=24.2,LINES=[[-1,1.25],[1.6,2.85],[3.2,4.45],[4.8,6.1],[7.3,8.6],[8.9,10.4],[12.3,13.4],[14.4,15.7],[16.1,17.5],[18,19.5],[20.9,22.2],[23.1,99]];
+// 한 단위 = 화면 한 장만큼의 스크롤. [문장이 뜨는 때, 사라지는 때]. 스크롤은 어느 문장인지만 정하고, 뜨고 지는 것은 시간이 끝까지 마친다(스크롤을 멈춰도 글이 나오다 말지 않게)
+const END=24.2,LINES=[[-1,1.5],[1.5,3.1],[3.1,4.7],[4.7,6.2],[7.2,8.8],[8.8,10.7],[12.3,13.6],[14.3,16],[16,17.8],[17.8,19.6],[20.8,22.3],[23,99]];
 const $=document.querySelector.bind(document),canvas=$('#film'),ps=[...document.querySelectorAll('#lines p')];
 let gl;try{gl=new T.WebGLRenderer({canvas,powerPreference:'high-performance',antialias:false})}catch{}
 if(gl)start();else document.documentElement.classList.remove('film');   // 그림을 그릴 수 없으면 글만 남는다
@@ -51,11 +51,14 @@ function start(){
   const ptr={x:0,y:0},aim={x:0,y:0};if(!calm)addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aim.x=e.clientX/W*2-1;aim.y=1-e.clientY/H*2}});
   const want=()=>clamp(scrollY/H,0,END);let t=want(),last=performance.now(),slow=0,n=0;const v=new T.Vector3();
   const iris=(cam,p,rad)=>{v.copy(p).project(cam);mix.uniforms.c.value.set(v.x*.5+.5,v.y*.5+.5);const d=v.copy(p).distanceTo(cam.position);return d<=rad*1.02?9:rad/Math.sqrt(d*d-rad*rad)*cam.projectionMatrix.elements[5]*.5};
+  const say=LINES.map(()=>({x:0,o:0}));   // x 떠오른 만큼, o 짙기
   function frame(now){
     const raw=(now-last)/1000,dt=Math.min(.1,raw);last=now;U.time.value+=dt*(calm?.25:1);const time=U.time.value,g=Math.min(want(),hold),old=t;t=calm?g:lerp(t,g,1-Math.exp(-dt*4.2));if(Math.abs(t-g)<1e-4)t=g;const vel=(t-old)/Math.max(dt,.001);
     ptr.x+=(aim.x-ptr.x)*Math.min(1,dt*2.2);ptr.y+=(aim.y-ptr.y)*Math.min(1,dt*2.2);
-    LINES.forEach(([a,b],i)=>{const x=Math.min(a<0?ss(.8,3.6,time):clamp((t-a)/.55),1)*(1-ss(b,b+.35,t)),p=ps[i];if(p._x!==x){p._x=x;const o=1-ss(b,b+.35,t);p.style.opacity=x>0?o:0;p.style.setProperty('--t',a<0?ss(.8,3.6,time):clamp((t-a)/.55))}});
-    $('#cue').classList.toggle('on',time>5&&t<.25);
+    const du=Math.min(.4,raw);   // 느린 기기에서도 글은 제때 끝난다
+    LINES.forEach(([a,b],i)=>{const p=ps[i],s=say[i],on=t>=a&&t<b&&time>.8&&(s.x>0||say.every(q=>!q.x));   // 앞 문장이 다 사라진 뒤에 뜬다
+      if(!on&&!s.x)return;s.o=clamp(s.o+(on?du:-du)/.45);s.x=on?Math.min(1,s.x+du/(i?1.5:2.4)):s.o&&s.x;p.style.opacity=s.o;p.style.setProperty('--t',s.x)});
+    $('#cue').classList.toggle('on',time>2.5&&t<.25);
     // 어느 장면을 그릴지
     let a=0,b=-1,r=0,k=0,mist=0;const m=mix.uniforms;
     if(t<7.35){a=0;if(ready&&t>5)b=1}else if(t<12.35){a=1;if(t>11.05)b=2}else if(t<20.35)a=2;else a=3;

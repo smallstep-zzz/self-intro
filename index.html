@@ -7,7 +7,7 @@
 <meta name="description" content="오래전 좋아하던 것에서 지금의 나까지, 스크롤로 이어지는 한 편의 짧은 영화.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:,">
-<link rel="preload" href="fonts/gowun-batang.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-serif-kr.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="vendor/three.min.js">
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("film")/* 받는 동안 글이 먼저 보이지 않게. 그림을 못 그리면 main.js나 onerror가 되돌린다 */</script>
@@ -28,7 +28,7 @@
 <p>당연한 결말을 거부하고<br>불가능한 결말을 쥐고 싶어.</p>
 <p>과거의 내가 아니라<br>지금의 나로 얘기하고 싶어.</p>
 </main>
-<i id="cue" aria-hidden="true"></i>
+<div id="cue" aria-hidden="true">스크롤<i></i></div>
 <script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('film')"></script>
 </body>
 </html>
