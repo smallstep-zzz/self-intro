@@ -8,9 +8,9 @@ import field from './field.js';
 const END=24.2,LINES=[[-1,1.25],[1.6,2.85],[3.2,4.45],[4.8,6.1],[7.3,8.6],[8.9,10.4],[12.3,13.4],[14.4,15.7],[16.1,17.5],[18,19.5],[20.9,22.2],[23.1,99]];
 const $=document.querySelector.bind(document),canvas=$('#film'),ps=[...document.querySelectorAll('#lines p')];
 let gl;try{gl=new T.WebGLRenderer({canvas,powerPreference:'high-performance',antialias:false})}catch{}
-if(gl)start();   // 그림을 그릴 수 없으면 글만 남는다
+if(gl)start();else document.documentElement.classList.remove('film');   // 그림을 그릴 수 없으면 글만 남는다
 function start(){
-  document.documentElement.classList.add('film');document.body.style.height=`${(END+1)*100}vh`;
+  document.body.style.height=`${(END+1)*100}vh`;
   // 글자마다 따로 떠오르게 나누되, 낭독기에는 온전한 문장을 준다
   ps.forEach((p,k)=>{const full=p.innerText.replace(/\n/g,' ');let i=0;const v=document.createElement('span');v.ariaHidden='true';
     p.childNodes.forEach(n=>{if(n.nodeName==='BR'){v.append(document.createElement('br'));return}n.textContent.trim().split(' ').forEach((w,j)=>{if(j)v.append(' ');const s=document.createElement('span');s.className='w';for(const c of w){const e=document.createElement('span');e.className='c';e.textContent=c;e.style.setProperty('--i',i++);s.append(e)}v.append(s)})});
