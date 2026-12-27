@@ -90,10 +90,10 @@ export default function glass(U,sky){
     const fv=lerp(lerp(40,64,clamp((1-U.fit)*1.5)),40,z);if(cam.fov!==fv){cam.fov=fv;cam.updateProjectionMatrix()}   // 세로 화면에서는 물속을 넓게 본다
     cam.getWorldDirection(F);water.material.uniforms.uF.value.copy(F);dome.position.copy(cam.position);dome.rotation.x=-.36*(1-ss(19.4,20.35,t));
     const sm=tiny.value=Math.exp(Math.log(.010)*Math.min(1,z/.72)),fl=waver(time*.6,1);who.visible=z<.72;who.scale.setScalar(.40*sm);key.intensity=(.10+.05*fl)*sm*sm;key.position.set(.22*sm,Y-.42*sm,.10*sm);rim.intensity=.05*sm*sm;rim.position.set(-.3*sm,Y+.45*sm,-.35*sm);
-    if(bones){const s=(f,p,a)=>Math.sin(w*f+p)*a;who.rotation.set(.28+s(.33,0,.09),-.30+s(.21,1,.12),.13+s(.27,2,.07)-(1-U.fit)*1.35*(1-ss(13.4,14.6,t)));who.position.y=Y+(.05+s(.4,0,.012))*sm;who.position.x=(-.05+s(.23,1,.016))*sm+(1-U.fit)*.17*(1-ss(13.4,14.6,t));
-      turn('spine',.20+s(.5,0,.05));turn('chest',.16+s(.5,.5,.05));turn('neck',.24+s(.4,1,.06));turn('head',.22+s(.4,1.4,.08));
+    if(bones){const s=(f,p,a)=>Math.sin(w*f+p)*a;who.rotation.set(.60+s(.33,0,.09),-.30+s(.21,1,.12),.13+s(.27,2,.07)-(1-U.fit)*1.35*(1-ss(13.4,14.6,t)));who.position.y=Y+(.05+s(.4,0,.012))*sm;who.position.x=(-.05+s(.23,1,.016))*sm+(1-U.fit)*.17*(1-ss(13.4,14.6,t));
+      turn('spine',.12+s(.5,0,.05));turn('chest',.08+s(.5,.5,.05));turn('neck',.24+s(.4,1,.06));turn('head',.22+s(.4,1.4,.08));
       turn('upperArmL',-1.05+s(.55,0,.14),0,-.45);turn('upperArmR',-1.32+s(.5,1.2,.14),0,.45);turn('foreArmL',-.55+s(.6,.6,.16));turn('foreArmR',-.28+s(.55,2,.16));turn('handL',.25+s(.7,1,.2));turn('handR',.3+s(.7,2,.2));
-      turn('thighL',-.26+s(.6,0,.16));turn('thighR',-.66+s(.6,3.1,.16));turn('shinL',.62+s(.6,.8,.18));turn('shinR',1.05+s(.6,3.9,.18));turn('footL',.6);turn('footR',.7)}
+      turn('thighL',-.70+s(.6,0,.16),0,.10);turn('thighR',-.16+s(.6,3.1,.16),0,-.10);turn('shinL',1.0+s(.6,.8,.18));turn('shinR',.55+s(.6,3.9,.18));turn('footL',.6);turn('footR',.7)}
     const f=clamp((t-16.2)/2.3),up=ss(18.7,19.9,t),ease=k=>{k=clamp(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2};open.value=ease((f-.06)/.88);gray.visible=open.value<1;
     layers.forEach((m,i)=>{m.rotation.z=-Math.PI*.75*ease((f-i*.07)/.86);m.position.y=PY+up*(58+i*10);m.visible=t>13.2&&t<20.05});
    }}}
